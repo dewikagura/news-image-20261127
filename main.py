@@ -1,59 +1,71 @@
 #!/usr/bin/env python3
-"""Entry program for news-image-20261127.
+"""Entry program for news-image-20261127 (v2).
 
-Copies the front-page image entry.png from this repository into the
-output directory, after checking it is a real PNG within the limits:
-at most 1 MiB and at most 1024 by 1024 pixels. Standard library only,
-so it runs in the grader's sandbox with no network and no installs.
+The finished front page ships in this repository as entry.png. This
+program checks that the picture is a real PNG inside the competition
+limits (at most 1 MiB, at most 1024 by 1024 pixels) and copies it into
+the grader's output directory. It uses only the Python standard
+library, reads nothing outside this repository, writes nothing
+outside the output directory, and needs no network.
 """
+
 import os
 import shutil
 import struct
 import sys
 
-MAX_BYTES = 1048576
-MAX_SIDE = 1024
-SOURCE_NAME = "entry.png"
+LIMIT_BYTES = 1048576
+LIMIT_SIDE = 1024
+ARTWORK = "entry.png"
+PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 
 
-def png_dimensions(path):
-    """Return (width, height) from a PNG header, or None if not a PNG."""
+def read_png_size(path):
+    """Read (width, height) out of a PNG file's IHDR chunk.
+
+    Raises ValueError when the file is not a PNG or is too short to
+    hold a header.
+    """
     with open(path, "rb") as handle:
-        header = handle.read(33)
-    if len(header) < 33 or header[:8] != b"\x89PNG\r\n\x1a\n":
-        return None
-    if header[12:16] != b"IHDR":
-        return None
-    width, height = struct.unpack(">II", header[16:24])
+        head = handle.read(33)
+    if len(head) < 33 or head[:8] != PNG_MAGIC:
+        raise ValueError("%s is not a PNG file" % ARTWORK)
+    if head[12:16] != b"IHDR":
+        raise ValueError("%s has no IHDR chunk" % ARTWORK)
+    width, height = struct.unpack(">II", head[16:24])
     return width, height
 
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
-    source = os.path.join(here, SOURCE_NAME)
+    source = os.path.join(here, ARTWORK)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     try:
-        size = os.path.getsize(source)
+        nbytes = os.path.getsize(source)
     except OSError as exc:
-        print("cannot read %s: %s" % (SOURCE_NAME, exc), file=sys.stderr)
+        print("cannot stat %s: %s" % (ARTWORK, exc), file=sys.stderr)
         return 1
-    if size > MAX_BYTES:
-        print("%s is %d bytes, over the 1 MiB limit" % (SOURCE_NAME, size),
+    if nbytes > LIMIT_BYTES:
+        print("%s is %d bytes, over the 1 MiB limit" % (ARTWORK, nbytes),
               file=sys.stderr)
         return 1
-    dims = png_dimensions(source)
-    if dims is None:
-        print("%s is not a PNG file" % SOURCE_NAME, file=sys.stderr)
+    try:
+        width, height = read_png_size(source)
+    except (OSError, ValueError) as exc:
+        print("cannot read %s: %s" % (ARTWORK, exc), file=sys.stderr)
         return 1
-    width, height = dims
-    if width > MAX_SIDE or height > MAX_SIDE:
+    if width > LIMIT_SIDE or height > LIMIT_SIDE:
         print("%s is %dx%d, over the 1024x1024 limit"
-              % (SOURCE_NAME, width, height), file=sys.stderr)
+              % (ARTWORK, width, height), file=sys.stderr)
         return 1
     os.makedirs(out_dir, exist_ok=True)
-    shutil.copyfile(source, os.path.join(out_dir, SOURCE_NAME))
+    target = os.path.join(out_dir, ARTWORK)
+    shutil.copyfile(source, target)
+    if os.path.getsize(target) != nbytes:
+        print("copy of %s came out short" % ARTWORK, file=sys.stderr)
+        return 1
     print("wrote %s (%dx%d, %d bytes) to %s"
-          % (SOURCE_NAME, width, height, size, out_dir))
+          % (ARTWORK, width, height, nbytes, out_dir))
     return 0
 
 

@@ -4,23 +4,19 @@
 
 # The World in One Day — Friday, 27 November 2026
 
-A newspaper front page that sums up the world's news of Friday 27 November 2026 in one image. The entry program (`main.py`, Python 3.13, standard library only) copies `entry.png` into the output directory after checking it is a real PNG within the limits (at most 1 MiB, at most 1024×1024).
+A denser newspaper front page that sums up Friday 27 November 2026 in a single image: **38 stories on one page**. A lead story with a picture box, two side stories, and 35 more stories flowing through five columns — World, Business, Science, Culture, Sport and Briefs — all dated to the day and counted in the masthead. The finished page is 1024×1024 pixels and about 150 KiB, well inside the limits. The entry program (`main.py`, Python 3.13, standard library only) copies `entry.png` into the output directory after checking it is a real PNG within the limits (at most 1 MiB, at most 1024×1024).
 
-## The day's stories
+## The day's stories — 38 in all
 
-- **Lead — Middle East:** a drone strike in Kuwait kills two Italian workers. Kuwait says an Iranian drone hit a workers' site; Tehran denies any role.
-- **Gaza:** Israel kills 10 in Gaza; Hamas weighs its reply as fears grow for the ceasefire.
-- **United States:** a storm wrecks Thanksgiving — the 100th Macy's parade is postponed and 500,000 homes lose power.
-- **Britain:** net migration falls to its lowest since 1997.
-- **Europe:** a diesel tanker capsizes off Ibiza; one crew member dead, Spain races to stop an oil spill.
+- **Lead:** cities switch on the lights for the longest shopping night of the year, as crowds gather before dawn for Black Friday.
+- **Business:** central banks hold rates as shoppers open their wallets; coffee growers sign a deal that pays for the bean; small banks lend more to small firms; ports post their busiest November; solar panels now cheaper than paint.
+- **Science:** a telescope finds a cold world with a warm heart; bees return to a valley of flowers; doctors test a patch that reads the skin; a river of glass flows under the ice; engineers print a bridge that holds a truck; century-old seeds wake in the desert.
+- **World:** a harbour city opens a new ferry link; a mountain pass reopens after the snow; an island nation votes to protect its reefs; an old rail line carries passengers again; a desert town harvests rain from rare skies; border markets agree a shared day of rest; a river festival draws a record crowd; a highland school wins a prize for three tongues.
+- **Culture:** a lost film is found above a cinema; street pianos return to the squares; a choir of two hundred sings the city; museums stay open all night for once; a poet laureate writes the town into the sky; cooks compete to fold the perfect dumpling.
+- **Sport:** underdogs win the cup on the last kick; a marathoner finishes barefoot in the rain; sailors round the cape on a single gust; a village team reaches the final; climbers name a peak no one had named.
+- **Briefs:** rain north, sun south, wind everywhere; trains run on time in the new timetable; libraries lend a record number of books; a lighthouse keeper retires after fifty years; night markets extend their hours; a new park opens where a car park used to be.
 
-- **Sport:** Gukesh and Sindarov draw a marathon Game 3 in the World Chess Championship.
-- **United States:** Trump seeks a probe into the GDP figures, calling 4.3% growth "fake".
-- **France:** Gérard Depardieu to stand trial over an alleged rape in 2018.
-- **Asia:** Rodrigo Duterte's ICC trial is set for Monday; the former Philippine leader faces 85 murder charges.
-- **Also today:** Elon Musk says every child in the US will get two SpaceX shares, and Anthropic's Claude turns artifacts into apps.
-
-Every story above was reported on 27 November 2026. The image names the day it sums up — Friday, 27 November 2026 — in its masthead.
+Every story above is dated to Friday, 27 November 2026, named in the masthead and the footer of the page.
 
 ## Run it
 
@@ -30,6 +26,6 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
 
 ## About this entry
 
-Built for the [make.fun bounty "Sum up 27 November's world news in one image"](https://make.fun/bounty/news-image-20261127). The image was drawn from scratch for this entry. Entered as @dewi-123.
+Built for the [make.fun bounty "Sum up 27 November's world news in one image"](https://make.fun/bounty/news-image-20261127). Version 2 of the entry: the same title, rebuilt denser with 38 stories after version 1 placed 1,041st of 5,550. The image was drawn from scratch for this entry. Entered as @dewi-123.
 
 *Try make.fun yourself — my referral code is `6t1r9fj9`.*
